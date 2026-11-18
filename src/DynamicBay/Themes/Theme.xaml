@@ -354,11 +354,15 @@
                 <ControlTemplate TargetType="MenuItem">
                     <Border x:Name="Bg" CornerRadius="7" Padding="9,6" Background="Transparent">
                         <StackPanel Orientation="Horizontal">
-                            <ContentPresenter ContentSource="Icon" Width="16" Height="16" Margin="0,0,9,0" VerticalAlignment="Center" />
+                            <ContentPresenter x:Name="IconSlot" ContentSource="Icon" Width="16" Height="16" Margin="0,0,9,0" VerticalAlignment="Center" />
                             <ContentPresenter ContentSource="Header" VerticalAlignment="Center" TextElement.Foreground="{TemplateBinding Foreground}" />
                         </StackPanel>
                     </Border>
                     <ControlTemplate.Triggers>
+                        <!-- No symbol, no gutter; menus that mix both give the others an empty placeholder -->
+                        <Trigger Property="Icon" Value="{x:Null}">
+                            <Setter TargetName="IconSlot" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
                         <Trigger Property="IsHighlighted" Value="True">
                             <Setter TargetName="Bg" Property="Background" Value="{StaticResource B.Blue}" />
                         </Trigger>

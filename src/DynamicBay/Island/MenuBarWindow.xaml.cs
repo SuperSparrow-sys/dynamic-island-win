@@ -179,7 +179,7 @@ public partial class MenuBarWindow : Window
             }
             menu.Items.Add(item);
         }
-        if (!full) return menu;
+        if (!full) return Indent(menu, front != IntPtr.Zero);
         if (windows.Count > 0) menu.Items.Add(Separator());
         menu.Items.Add(windows.Count > 0 ? Item("Neues Fenster", "New window", () => Launch(app)) : Item("Öffnen", "Open", () => Launch(app)));
         if (windows.Count > 0)
@@ -199,6 +199,14 @@ public partial class MenuBarWindow : Window
                 menu.Items.Add(item);
             }
         }
+        return Indent(menu, front != IntPtr.Zero);
+    }
+
+    /// <summary>One item carries the check: the others get an empty symbol so all texts start in the same column.</summary>
+    private static ContextMenu Indent(ContextMenu menu, bool hasCheck)
+    {
+        if (hasCheck)
+            foreach (var item in menu.Items.OfType<MenuItem>().Where(i => i.Icon is null)) item.Icon = new FrameworkElement();
         return menu;
     }
 
