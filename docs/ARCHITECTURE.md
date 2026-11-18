@@ -138,7 +138,8 @@ Wortanfänge, Initialen, Tippfehler (OSA-Abstand) und die Aufgabentabelle `Asset
 Treffer steigen (`search-usage.json`, ein `BackgroundWriter`). Dateien kommen 140 ms nach der letzten Taste aus dem
 Windows-Index (`FileSearch`, ADO über spätes COM; erst Wortanfänge, bei zu wenig Treffern `LIKE`) und aus Everything,
 wenn es läuft (`WM_COPYDATA`, `QUERY2`); eine neuere Eingabe verwirft ältere Ergebnisse. Symbole von Dateien gibt das
-Schließen frei, die von Apps und Einstellungen bleiben. Enter öffnet, Strg+Enter zeigt die Datei im Ordner.
+Schließen frei, die von Apps und Einstellungen bleiben. Enter öffnet, Strg+Enter oder der Rechtsklick
+auf Dateien und Ordner („Im Ordner zeigen“) zeigt die Datei im Ordner.
 `SearchWinKey` gehört dem PC (`SettingsTransfer.DeviceOnly`).
 
 **Niemand schaut hin.** `ActivityState` merkt sich Sperre (`SessionSwitch`) und Bildschirm aus

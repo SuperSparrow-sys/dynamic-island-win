@@ -2,6 +2,10 @@
 
 Die Release-Notizen auf GitHub entstehen aus den Commits; hier steht, was seit dem letzten Release dazukam.
 
+## Noch nicht veröffentlicht
+
+- Suche: Rechtsklick auf eine Datei oder einen Ordner bietet „Öffnen“ und „Im Ordner zeigen“.
+
 ## 1.2.0 (18.11.2026)
 
 - Kopfleiste zeigt offene Programme wie die Taskleiste: hinter den angehefteten Apps alle laufenden, ein Symbol je App.

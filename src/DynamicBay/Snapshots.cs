@@ -994,6 +994,11 @@ public static class Snapshots
                 search.Type(query);
                 await Task.Delay(query.Length > 0 ? 1600 : 700); // files arrive after 140 ms and the index
                 Capture(search, Path.Combine(dir, $"search-{name}.png"));
+                if (name == "5-files" && search.ShowFileMenu())
+                {
+                    await Task.Delay(500);
+                    Capture(search, Path.Combine(dir, "search-6-menu.png"));
+                }
                 search.Dismiss();
                 await Task.Delay(900);
             }

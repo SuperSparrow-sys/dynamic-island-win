@@ -52,6 +52,7 @@
                             <Style TargetType="ContentPresenter">
                                 <EventSetter Event="MouseMove" Handler="Row_MouseMove" />
                                 <EventSetter Event="MouseLeftButtonUp" Handler="Row_Click" />
+                                <EventSetter Event="MouseRightButtonUp" Handler="Row_RightClick" />
                             </Style>
                         </ItemsControl.ItemContainerStyle>
                         <ItemsControl.ItemTemplate>

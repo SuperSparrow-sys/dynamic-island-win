@@ -224,6 +224,15 @@ public class SearchTests
     public void A_second_click_on_the_magnifier_closes_the_search(long lostFocusAt, long now, bool closedByClick) =>
         Assert.Equal(closedByClick, DynamicBay.Island.SearchWindow.ClickClosedIt(lostFocusAt, now));
 
+    [Theory]
+    [InlineData(SearchKind.File, true)]
+    [InlineData(SearchKind.Folder, true)]
+    [InlineData(SearchKind.App, false)]
+    [InlineData(SearchKind.Setting, false)]
+    [InlineData(SearchKind.Tool, false)]
+    public void Only_files_and_folders_offer_their_folder(SearchKind kind, bool hasFolder) =>
+        Assert.Equal(hasFolder, SearchService.HasFolder(kind));
+
     // ---------- service ----------
 
     [Fact]

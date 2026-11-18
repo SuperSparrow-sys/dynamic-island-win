@@ -16,7 +16,8 @@ namespace DynamicBay.Island;
 /// <summary>
 /// The search field in the middle of a display, like Spotlight: apps, settings pages and tools while typing, files a
 /// moment later. Behind it the screen frosted (captured before it shows, so it does not follow a video playing
-/// behind). Esc or a click elsewhere closes it, arrows choose, Enter opens, Ctrl+Enter opens the file's folder.
+/// behind). Esc or a click elsewhere closes it, arrows choose, Enter opens, Ctrl+Enter or the right-click menu opens the
+/// file's folder.
 /// </summary>
 public partial class SearchWindow : Window
 {
@@ -354,6 +355,39 @@ public partial class SearchWindow : Window
         if (((FrameworkElement)sender).DataContext is not SearchItem item) return;
         Select(_items.IndexOf(item));
         OpenCurrent(folder: Keyboard.Modifiers.HasFlag(ModifierKeys.Control));
+    }
+
+    /// <summary>Files and folders: open, or show where they lie. Apps and settings have only Enter.</summary>
+    private void Row_RightClick(object sender, MouseButtonEventArgs e)
+    {
+        if (((FrameworkElement)sender).DataContext is not SearchItem item || !SearchService.HasFolder(item.Kind)) return;
+        e.Handled = true;
+        ShowMenu(item, (UIElement)sender, System.Windows.Controls.Primitives.PlacementMode.MousePoint);
+    }
+
+    private void ShowMenu(SearchItem item, UIElement row, System.Windows.Controls.Primitives.PlacementMode placement)
+    {
+        Select(_items.IndexOf(item));
+        var menu = new ContextMenu { PlacementTarget = row, Placement = placement, Style = (Style)FindResource("Island.Menu") };
+        menu.Items.Add(MenuItem(Loc.German ? "Öffnen" : "Open", () => OpenCurrent(folder: false)));
+        menu.Items.Add(MenuItem(Loc.T("Action.ShowInFolder"), () => OpenCurrent(folder: true)));
+        menu.IsOpen = true;
+    }
+
+    /// <summary>Snapshots: the right-click menu of the first file, under its row. False without a file hit.</summary>
+    internal bool ShowFileMenu()
+    {
+        if (_items.FirstOrDefault(i => SearchService.HasFolder(i.Kind)) is not { } item) return false;
+        if (List.ItemContainerGenerator.ContainerFromItem(item) is not UIElement row) return false;
+        ShowMenu(item, row, System.Windows.Controls.Primitives.PlacementMode.Bottom);
+        return true;
+    }
+
+    private MenuItem MenuItem(string header, Action action)
+    {
+        var item = new MenuItem { Header = header, Style = (Style)FindResource("Island.MenuItem") };
+        item.Click += (_, _) => action();
+        return item;
     }
 
     /// <summary>Snapshots: types a query as if by hand.</summary>

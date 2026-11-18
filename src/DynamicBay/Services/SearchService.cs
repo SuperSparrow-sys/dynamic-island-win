@@ -150,10 +150,13 @@ public sealed class SearchService : IDisposable
         catch (Exception ex) { Log.Info($"Search: {item.Name} did not open ({ex.Message})"); }
     }
 
-    /// <summary>Strg+Enter: Explorer with the file selected. False when the hit has no folder (apps, settings).</summary>
+    /// <summary>Files and folders lie in a folder Explorer can show; apps, settings and tools do not.</summary>
+    public static bool HasFolder(SearchKind kind) => kind is SearchKind.File or SearchKind.Folder;
+
+    /// <summary>Strg+Enter or the right-click menu: Explorer with the file selected. False when the hit has no folder.</summary>
     public bool OpenFolder(SearchItem item)
     {
-        if (item.Kind is not (SearchKind.File or SearchKind.Folder)) return false;
+        if (!HasFolder(item.Kind)) return false;
         try { Process.Start("explorer.exe", $"/select,\"{item.Path}\"")?.Dispose(); return true; }
         catch (Exception ex) { Log.Info($"Search: folder of {item.Name} did not open ({ex.Message})"); return false; }
     }
