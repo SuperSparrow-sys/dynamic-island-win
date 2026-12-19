@@ -4,6 +4,9 @@ Die Release-Notizen auf GitHub entstehen aus den Commits; hier steht, was seit d
 
 ## Noch nicht veröffentlicht
 
+## 1.2.1 (19.12.2026)
+
+- Ton vom anderen Gerät: Wechselt hier die Ausgabe (etwa AirPods neu verbunden), spielt er auf der neuen weiter.
 - Suche: Rechtsklick auf eine Datei oder einen Ordner bietet „Öffnen“ und „Im Ordner zeigen“.
 
 ## 1.2.0 (18.11.2026)

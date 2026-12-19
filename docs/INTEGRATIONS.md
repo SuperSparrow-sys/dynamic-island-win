@@ -161,7 +161,8 @@ den Ton zurück („Ton wieder hier“).
 
 - **Hier stumm:** Solange der Ton drüben läuft, ist die eigene Ausgabe stummgeschaltet. Danach kommt genau der Zustand
   von vorher zurück; war sie schon stumm, bleibt sie es. Auch nach einem Absturz: Der nächste Start schaltet sie wieder
-  ein. Wechselt Windows die Ausgabe (Kopfhörer verbunden), folgt der Ton der neuen.
+  ein. Wechselt Windows die Ausgabe (Kopfhörer verbunden), folgt der Ton der neuen,
+  auf dem sendenden wie auf dem abspielenden Gerät.
 - **Verbindung weg** (Gerät aus, Schlaf, WLAN weg): Der Ton kommt sofort zurück, mit Einblendung „Verbindung zu …
   getrennt“. Schaltet das andere Gerät „Ton“ aus oder beendet DynamicBay, genauso.
 - **Verzögerung:** etwa 150 bis 200 ms im LAN (20 ms Opus-Blöcke, Puffer 100 ms, über Tailscale 150 ms, plus die

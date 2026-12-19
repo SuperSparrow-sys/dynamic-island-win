@@ -25,6 +25,8 @@ public interface IAudioSink : IDisposable
     Task StartAsync(AudioJitterBuffer buffer);
     /// <summary>The sound card's own buffer in ms (part of the delay).</summary>
     int LatencyMs { get; }
+    /// <summary>The output it plays on, null for none.</summary>
+    string? EndpointId { get; }
 }
 
 /// <summary>
@@ -105,6 +107,7 @@ public sealed class WasapiAudioSink : IAudioSink
     private bool _disposed;
     public event Action<string>? Failed;
     public int LatencyMs => 40;
+    public string? EndpointId { get; private set; }
 
     public Task StartAsync(AudioJitterBuffer buffer) => Task.Run(() =>
     {
@@ -115,6 +118,7 @@ public sealed class WasapiAudioSink : IAudioSink
         {
             if (!_disposed) Failed?.Invoke(e.Exception?.Message ?? "stopped");
         };
+        EndpointId = device.ID;
         output.Init(new SampleToWaveProvider(new BufferProvider(buffer)));
         _out = output;
         output.Play();
@@ -224,6 +228,7 @@ public sealed class NullAudioSink : PacedAudio, IAudioSink
     private long _n;
     public event Action<string>? Failed { add { } remove { } }
     public int LatencyMs => 10;
+    public string? EndpointId { get; set; }
     /// <summary>RMS of what was "played" since the last call (the live check logs it).</summary>
     public double TakeRms()
     {

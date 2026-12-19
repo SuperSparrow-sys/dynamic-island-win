@@ -546,6 +546,25 @@ public class LinkAudioStreamTests : IDisposable
     }
 
     [Fact]
+    public async Task Received_sound_follows_a_new_default_output()
+    {
+        var (p, r) = await AudioPair();
+        Assert.Null(await r.Sender.StartSendingAsync(p.IdA.DeviceId));
+        await Until(() => r.Receiver.FramesReceived >= 10, "sound arrives");
+
+        await r.Receiver.FollowReceiveOutputAsync("airpods");
+        Assert.Equal(2, r.Sinks.Count);
+        r.Sinks[1].EndpointId = "airpods";
+        await r.Receiver.FollowReceiveOutputAsync("airpods"); // the same output again: nothing to do
+        Assert.Equal(2, r.Sinks.Count);
+
+        r.Sinks[1].TakeRms();
+        long before = r.Receiver.FramesReceived;
+        await Until(() => r.Receiver.FramesReceived >= before + 25, "stream goes on");
+        Assert.True(r.Sinks[1].TakeRms() > 0.01); // the new output gets the sound
+    }
+
+    [Fact]
     public async Task Sound_flows_and_the_mute_comes_back()
     {
         var (p, r) = await AudioPair();

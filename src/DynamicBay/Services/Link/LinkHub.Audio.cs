@@ -114,11 +114,15 @@ public sealed partial class LinkHub
     /// <summary>A local output was chosen: the sound comes back here.</summary>
     public void StopAudio() => Audio?.StopSending();
 
-    /// <summary>Windows switched the default output while the sound plays elsewhere: capture and mute the new one.</summary>
+    /// <summary>
+    /// Windows switched the default output: sound sent elsewhere is captured and muted on the new one, sound received
+    /// from the other device plays there.
+    /// </summary>
     public void DefaultOutputChanged(string? newDefaultId)
     {
-        if (Audio is not { SendingTo: not null } audio || newDefaultId is null || newDefaultId == AudioMute.Engaged || DevMode.On) return;
-        _ = audio.FollowDefaultOutputAsync();
+        if (Audio is not { } audio || newDefaultId is null || DevMode.On) return;
+        _ = audio.FollowReceiveOutputAsync(newDefaultId);
+        if (audio.SendingTo is not null && newDefaultId != AudioMute.Engaged) _ = audio.FollowDefaultOutputAsync();
     }
 
     private void SyncAudio()

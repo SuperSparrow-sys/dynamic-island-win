@@ -195,6 +195,20 @@ public sealed class LinkAudioFeature : LinkFeature
         }
     }
 
+    /// <summary>The default output changed while another device's sound plays here: it moves along.</summary>
+    public async Task FollowReceiveOutputAsync(string outputId)
+    {
+        ReceiveSession? r;
+        lock (_gate) r = _receive;
+        if (r is null) return;
+        try { await r.FollowAsync(outputId).ConfigureAwait(false); }
+        catch (Exception ex)
+        {
+            Core.Log.Error("Audio link playback", ex);
+            r.End("output");
+        }
+    }
+
     private sealed class SendSession
     {
         private readonly LinkAudioFeature _f;
@@ -476,6 +490,22 @@ public sealed class LinkAudioFeature : LinkFeature
             _sink = sink;
             sink.Failed += why => { _f._opts.Log($"Audio link: playback stopped ({why})"); End("output"); };
             await sink.StartAsync(Buffer).ConfigureAwait(false);
+            // Ended while starting: the delayed dispose may have run before there was anything to stop.
+            if (_ended != 0) sink.Dispose();
+        }
+
+        private readonly SemaphoreSlim _switching = new(1, 1); // Windows reports one change several times
+
+        public async Task FollowAsync(string outputId)
+        {
+            await _switching.WaitAsync().ConfigureAwait(false);
+            try
+            {
+                if (_ended != 0 || _sink is null || _sink.EndpointId == outputId) return;
+                DisposeSink(); // first: only one output may read the buffer
+                await StartSinkAsync().ConfigureAwait(false);
+            }
+            finally { _switching.Release(); }
         }
 
         public void DisposeSink() => Interlocked.Exchange(ref _sink, null)?.Dispose();
